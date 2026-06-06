@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCart — Premium Grocery Shopping</title>
+  <meta name="description" content="Shop fresh groceries online. Browse fruits, vegetables, dairy, bakery items, beverages and snacks with fast delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ═══════════════ HEADER / NAV ═══════════════ -->
+  <header id="main-header">
+    <div class="header-inner">
+      <div class="logo" id="logo-link">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Fresh<span class="logo-accent">Cart</span></span>
+      </div>
+      <div class="search-bar" id="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search groceries..." autocomplete="off" />
+      </div>
+      <button class="cart-btn" id="cart-toggle" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Fresh groceries,<br /><span class="hero-accent">delivered fast.</span></h1>
+      <p class="hero-sub">Premium quality produce, dairy, bakery &amp; more — all in one place.</p>
+      <button class="hero-cta" id="hero-cta">Start Shopping</button>
+    </div>
+    <div class="hero-emojis">
+      <span class="float-emoji e1">🍎</span>
+      <span class="float-emoji e2">🥦</span>
+      <span class="float-emoji e3">🧀</span>
+      <span class="float-emoji e4">🍞</span>
+      <span class="float-emoji e5">🥤</span>
+      <span class="float-emoji e6">🥑</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CATEGORIES ═══════════════ -->
+  <section id="categories-section">
+    <div class="section-container">
+      <div class="categories-scroll" id="categories-bar">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PRODUCTS GRID ═══════════════ -->
+  <main id="products-section">
+    <div class="section-container">
+      <div class="products-header">
+        <h2 id="products-title">All Products</h2>
+        <span class="product-count" id="product-count"></span>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- filled by JS -->
+      </div>
+      <div class="empty-state hidden" id="empty-state">
+        <span class="empty-emoji">🔍</span>
+        <p>No products found. Try a different search.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════ CART DRAWER ═══════════════ -->
+  <div class="cart-overlay hidden" id="cart-overlay"></div>
+  <aside class="cart-drawer hidden" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- filled by JS -->
+    </div>
+    <div class="cart-empty hidden" id="cart-empty">
+      <span class="empty-emoji">🛒</span>
+      <p>Your cart is empty</p>
+      <button class="btn-secondary" id="cart-empty-shop">Browse Products</button>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span class="delivery-tag">Free</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+      <button class="clear-cart-btn" id="clear-cart-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ CHECKOUT MODAL ═══════════════ -->
+  <div class="modal-overlay hidden" id="checkout-overlay"></div>
+  <div class="modal hidden" id="checkout-modal">
+    <div class="modal-header">
+      <h2>Checkout</h2>
+      <button class="cart-close" id="checkout-close" aria-label="Close checkout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="checkout-form" autocomplete="off">
+      <div class="checkout-body">
+        <div class="form-section">
+          <h3>Delivery Details</h3>
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" required placeholder="Jane Doe" />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Phone Number</label>
+            <input type="tel" id="cust-phone" required placeholder="+1 (555) 123-4567" />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Delivery Address</label>
+            <textarea id="cust-address" required placeholder="123 Main St, Apt 4B, City, State, ZIP" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Order Summary</h3>
+          <div id="checkout-items" class="checkout-items-list"></div>
+          <div class="checkout-total">
+            <span>Total</span>
+            <span id="checkout-total-price">$0.00</span>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="checkout-btn place-order-btn" id="place-order-btn">
+        <span class="btn-text">Place Order</span>
+        <span class="btn-spinner hidden" id="order-spinner"></span>
+      </button>
+    </form>
+  </div>
+
+  <!-- ═══════════════ ORDER CONFIRMATION MODAL ═══════════════ -->
+  <div class="modal-overlay hidden" id="confirmation-overlay"></div>
+  <div class="modal hidden" id="confirmation-modal">
+    <div class="confirmation-content">
+      <div class="confirmation-icon">✅</div>
+      <h2>Order Confirmed!</h2>
+      <p class="confirmation-order-num" id="confirmation-order-num"></p>
+      <div class="confirmation-details" id="confirmation-details"></div>
+      <button class="checkout-btn" id="confirmation-close">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TOAST ═══════════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer id="main-footer">
+    <div class="footer-inner">
+      <span class="footer-logo">🛒 FreshCart</span>
+      <span class="footer-copy">&copy; 2026 FreshCart. Built with ❤️ by Muhammad Ahmed.</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
